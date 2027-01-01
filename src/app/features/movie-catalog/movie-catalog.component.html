@@ -1,0 +1,97 @@
+<div class="page-shell">
+  <header class="topbar" aria-label="Moovee header">
+    <a class="brand" href="/" aria-label="Moovee home">
+      <img class="brand-mark" src="/img/logo_slash.svg" alt="" />
+      <img class="brand-wordmark" src="/img/logo_text.svg" alt="" />
+    </a>
+    <img class="topbar-avatar" src="/img/avatar.svg" alt="" />
+  </header>
+
+  <div class="content-scroll" data-scroll-container (scroll)="onCatalogScroll($event)">
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">Find your new favourite flic...</h1>
+    </section>
+
+    <div #searchPlaceholder class="search-placeholder" aria-hidden="true"></div>
+
+    <main class="catalog">
+      @if (state() === 'loading') {
+        <section class="status-panel" role="status" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          <p>Finding the good stuff...</p>
+        </section>
+      } @else if (state() === 'error') {
+        <section class="status-panel error-panel" role="alert">
+          <p>{{ loadError() }}</p>
+          <button class="action-button" type="button" (click)="retry()">Try again</button>
+        </section>
+      } @else if (filteredMovies().length === 0) {
+        <section class="status-panel" role="status">
+          <p class="empty-title">No films found</p>
+          <p>Try a different movie title.</p>
+        </section>
+      } @else {
+        <section class="movie-grid" aria-label="Movies, sorted by year newest first">
+          @for (movie of visibleMovies(); track movie.id; let index = $index) {
+            <app-movie-card
+              [movie]="movie"
+              [accentIndex]="index"
+              (selected)="selectMovie($event)"
+            />
+          }
+        </section>
+
+        @if (hasMoreMovies()) {
+          <div
+            class="load-more-wrap"
+            appAutoLoadMore
+            [appAutoLoadMorePage]="visibleCount()"
+            (reachedEnd)="loadMore()"
+            aria-live="polite"
+          >
+            <p class="load-progress">Showing {{ visibleMovies().length }} of {{ totalMovies() }}</p>
+            @if (isLoadingMore()) {
+              <p class="loading-more" role="status"><span class="spinner" aria-hidden="true"></span> Loading more...</p>
+            } @else if (loadMoreError()) {
+              <p class="load-more-error" role="alert">{{ loadMoreError() }}</p>
+              <button class="action-button" type="button" (click)="loadMore()">Retry loading</button>
+            } @else {
+              <p class="loading-more-hint">More films load as you scroll</p>
+            }
+          </div>
+        } @else {
+          <p class="end-note">You're all caught up. Pick a favourite and enjoy.</p>
+        }
+      }
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div><h2>Help</h2><span>Contact us</span><span>FAQ</span></div>
+        <div><h2>Legal stuff</h2><span>Privacy policy</span><span>Terms &amp; conditions</span><span>Cookie policy</span></div>
+        <div><h2>Follow us</h2><span>Instagram</span><span>Facebook</span><span>Twitter</span></div>
+        <img class="footer-stripes" src="/img/logo_slash.svg" alt="" aria-hidden="true" />
+      </div>
+    </footer>
+  </div>
+
+  <label
+    class="search-box floating-search"
+    [class.is-positioned]="floatingSearchTop() !== null"
+    [style.top.px]="floatingSearchTop()"
+  >
+      <span class="visually-hidden">Search movies by title</span>
+      <input
+        type="search"
+        placeholder="Search moovee..."
+        [value]="query()"
+        (input)="onSearchInput($event)"
+        autocomplete="off"
+      />
+      <span class="search-icon" aria-hidden="true"></span>
+  </label>
+
+  @if (selectedMovie(); as movie) {
+    <app-movie-details-dialog [movie]="movie" (closed)="closeDetails()" />
+  }
+</div>

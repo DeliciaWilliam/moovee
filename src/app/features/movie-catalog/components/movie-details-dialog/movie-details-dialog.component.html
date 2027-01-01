@@ -1,0 +1,32 @@
+<div class="dialog-backdrop" (click)="close()">
+  <section
+    class="details-dialog"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-labelledby]="'movie-dialog-title-' + movie().id"
+    (click)="$event.stopPropagation()"
+  >
+    <button class="close-button" type="button" aria-label="Close movie details" (click)="close()">×</button>
+    <div class="details-poster">
+      @if (movie().posterUrl && !imageFailed()) {
+        <img [src]="movie().posterUrl" [alt]="movie().title + ' poster'" (error)="onImageError()" />
+      } @else {
+        <div class="details-poster-fallback" aria-hidden="true">moovee</div>
+      }
+    </div>
+    <div class="details-copy">
+      <p class="details-year">{{ movie().year }} · {{ formatReleaseDate(movie().releaseDate) }}</p>
+      <h2 [id]="'movie-dialog-title-' + movie().id">{{ movie().title }}</h2>
+      @if (movie().rating !== null) { <p class="details-rating">★ {{ movie().rating | number: '1.1-1' }} <span>/ 10</span></p> }
+      <div class="details-genres">
+        @for (genre of movie().genres; track genre) { <span>{{ genre }}</span> }
+      </div>
+      @if (movie().plot) { <p class="plot">{{ movie().plot }}</p> } @else { <p class="plot muted">Plot summary unavailable.</p> }
+      <dl class="metadata">
+        <div><dt>Director{{ movie().directors.length === 1 ? '' : 's' }}</dt><dd>{{ movie().directors.join(', ') || 'Unavailable' }}</dd></div>
+        <div><dt>Cast</dt><dd>{{ movie().actors.join(', ') || 'Unavailable' }}</dd></div>
+        <div><dt>Runtime</dt><dd>{{ formatRuntime(movie().runningTimeSeconds) }}</dd></div>
+      </dl>
+    </div>
+  </section>
+</div>

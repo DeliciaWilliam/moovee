@@ -1,0 +1,32 @@
+:host { display: block; min-width: 0; }
+.movie-card { position: relative; display: block; width: 100%; padding: 0; border: 5px solid var(--card-accent); border-radius: 25px; background: #1e1e1e; color: white; text-align: left; cursor: pointer; overflow: visible; transition: transform .18s ease, box-shadow .18s ease; }
+.movie-card:hover, .movie-card:focus-visible { transform: translateY(-3px); box-shadow: 0 8px 24px color-mix(in srgb, var(--card-accent) 24%, transparent); outline: none; }
+.poster-wrap { position: relative; display: block; width: 100%; aspect-ratio: .78; overflow: hidden; border-radius: 20px; background: #1e1e1e; }
+.poster { position: absolute; top: 0; left: 0; width: 100%; height: 56%; object-fit: cover; object-position: center 35%; border-radius: 16px 16px 0 0; background: #333; }
+.poster-fallback { position: absolute; inset: 0 0 auto; display: grid; height: 56%; place-items: center; background: radial-gradient(circle at 30% 20%, #484848, #1d1d1d 70%); color: var(--card-accent); font: 400 18px 'Moovee Script', cursive; }
+.poster-shade { position: absolute; top: 37%; left: 0; width: 100%; height: 20%; background: linear-gradient(transparent, #1e1e1e); pointer-events: none; }
+.movie-copy { position: absolute; right: 15px; bottom: 16px; left: 24px; display: grid; gap: 5px; pointer-events: none; }
+.movie-year { color: #f2f2f2; font-family: 'Moovee Sans', Arial, sans-serif; font-size: 16px; font-style: italic; font-weight: 700; font-synthesis: style weight; -webkit-text-stroke: .35px currentColor; }
+.movie-title { display: -webkit-box; overflow: hidden; color: white; font-family: 'Moovee Script', cursive; font-size: clamp(18px, 1.7vw, 25px); font-weight: 400; line-height: 1.08; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.genre-list { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.genre-list span { max-width: 100%; overflow: hidden; padding: 3px 7px; border-radius: 12px; background: rgba(255,255,255,.94); color: #222; font-size: 9px; line-height: 1; text-overflow: ellipsis; white-space: nowrap; }
+.rating { position: absolute; z-index: 1; top: 53%; right: -27px; display: grid; width: 56px; height: 56px; place-items: center; padding: 0; border-radius: 50%; background: var(--card-accent); color: #161616; font-family: 'Moovee Script', cursive; font-size: 28px; font-weight: 500; font-synthesis: weight; line-height: 1; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+.rating-value { display: block; width: 100%; transform: translateY(-3px); text-align: center; }
+@media (max-width: 760px) {
+  .movie-copy { left: 16px; }
+  .movie-year { font-size: 14px; }
+  .movie-title { font-size: clamp(16px, 2.8vw, 21px); }
+  .genre-list span { padding: 4px 7px; font-size: 10px; }
+  .rating { right: -24px; width: 50px; height: 50px; font-size: 24px; }
+}
+@media (max-width: 520px) {
+  .movie-card { border-width: 4px; border-radius: 18px; }
+  .poster-wrap { border-radius: 14px; }
+  .poster { border-radius: 11px 11px 0 0; }
+  .movie-copy { right: 9px; bottom: 10px; left: 14px; gap: 4px; }
+  .movie-year { font-size: 13px; }
+  .movie-title { font-size: clamp(15px, 3.8vw, 20px); }
+  .genre-list { gap: 3px; margin-top: 2px; }
+  .genre-list span { padding: 3px 6px; font-size: 8px; }
+  .rating { right: -22px; width: 46px; height: 46px; font-size: 21px; }
+}

@@ -1,0 +1,35 @@
+<button
+  class="movie-card"
+  type="button"
+  [style.--card-accent]="accent()"
+  (click)="openMovie()"
+  [attr.aria-label]="'View details for ' + movie().title + ', ' + movie().year"
+>
+  <span class="poster-wrap">
+    @if (movie().posterUrl && !imageFailed()) {
+      <img
+        class="poster"
+        [src]="movie().posterUrl"
+        [alt]="movie().title + ' poster'"
+        loading="lazy"
+        decoding="async"
+        (error)="onImageError()"
+      />
+    } @else {
+      <span class="poster-fallback" aria-hidden="true"><span>moovee</span></span>
+    }
+    <span class="poster-shade" aria-hidden="true"></span>
+    <span class="movie-copy">
+      <span class="movie-year">{{ movie().year }}</span>
+      <span class="movie-title">{{ movie().title }}</span>
+      <span class="genre-list">
+        @for (genre of movie().genres.slice(0, 3); track genre) {
+          <span>{{ genre }}</span>
+        }
+      </span>
+    </span>
+  </span>
+  @if (movie().rating !== null) {
+    <span class="rating"><span class="rating-value">{{ movie().rating | number: '1.1-1' }}</span></span>
+  }
+</button>
